@@ -1,107 +1,105 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { View, Text, StyleSheet, Image, FlatList, Modal, Pressable, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Image, Modal, Pressable, ScrollView } from 'react-native';
 
-const animeList = [
+// Samsung Phones Data
+const samsungPhoneList = [
   {
     id: '1',
-    title: 'Naruto',
-    image: require('./assets/images/naruto.png'),
-    history: 'Naruto is a Japanese manga series written and illustrated by Masashi Kishimoto, serialized in Weekly Shonen Jump from 1999 to 2014. It follows Naruto Uzumaki, a young ninja from the Hidden Leaf Village who dreams of becoming Hokage, the leader of his village, while carrying the spirit of a powerful nine-tailed fox sealed within him. The series was adapted into a long-running anime and became one of the best-selling manga franchises of all time, popularizing shonen anime worldwide.',
+    title: 'Galaxy S24 Ultra',
+    image: require('./assets/images/s24ultra.png'),
+    history: 'The Samsung Galaxy S24 Ultra is Samsung flagship smartphone featuring an integrated S Pen, a titanium frame, and deep Galaxy AI integration. Powered by the Snapdragon 8 Gen 3 for Galaxy, it boasts a 200MP main camera and a flat 6.8-inch Dynamic AMOLED 2X display with anti-reflective Corning Gorilla Armor.',
   },
   {
     id: '2',
-    title: 'One Piece',
-    image: require('./assets/images/onepiece.png'),
-    history: 'One Piece is a manga created by Eiichiro Oda that began serialization in 1997 and is still ongoing, making it one of the longest-running and best-selling manga series in history. It follows Monkey D. Luffy and his pirate crew, the Straw Hat Pirates, as they sail the Grand Line searching for the legendary treasure known as "One Piece" in order for Luffy to become the Pirate King. Its anime adaptation has aired since 1999 and has a massive global fanbase.',
+    title: 'Galaxy Z Fold 6',
+    image: require('./assets/images/zfold6.png'),
+    history: 'The Galaxy Z Fold 6 represents Samsung top-tier book-style foldable smartphone. Designed for productivity, it features a lightweight hinge, dual AMOLED displays, multi-window multitasking, S Pen support, and enhanced durability with Armor Aluminum and IP48 water resistance.',
   },
   {
     id: '3',
-    title: 'Dragon Ball',
-    image: require('./assets/images/dragonball.png'),
-    history: 'Dragon Ball is a manga series created by Akira Toriyama, first published in 1984, which follows the adventures of Son Goku from childhood to adulthood as he trains in martial arts and defends Earth against powerful enemies. The franchise later expanded into Dragon Ball Z and Dragon Ball Super, introducing iconic transformations such as the Super Saiyan form. It is widely credited with shaping the modern shonen genre and influencing countless anime and video games that followed.',
+    title: 'Galaxy Z Flip 6',
+    image: require('./assets/images/zflip6.png'),
+    history: 'The Galaxy Z Flip 6 is a compact, pocket-sized clamshell foldable phone. It features a customizable FlexWindow outer display for quick notifications and widgets, an upgraded 50MP camera system, interactive FlexCam hands-free photos, and a long-lasting battery.',
   },
   {
     id: '4',
-    title: 'Attack on Titan',
-    image: require('./assets/images/attackontitan.png'),
-    history: 'Attack on Titan (Shingeki no Kyojin) is a manga written and illustrated by Hajime Isayama, serialized from 2009 to 2021. Set in a world where humanity lives inside walled cities to protect itself from giant humanoid creatures called Titans, the story follows Eren Yeager and his friends as they uncover dark secrets about their world and fight for survival. Its anime adaptation, which began in 2013, is praised for its intense storytelling and complex themes of freedom and sacrifice',
+    title: 'Galaxy S23 FE',
+    image: require('./assets/images/s23fe.png'),
+    history: 'The Galaxy S23 FE (Fan Edition) brings premium flagship features to a more accessible price point. It includes a sleek glass-and-aluminum design, a vibrant 120Hz display, high-performance cameras, and IP68 dust and water resistance.',
   },
   {
     id: '5',
-    title: 'My Hero Academia',
-    image: require('./assets/images/myheroacademia.png'),
-    history: 'My Hero Academia (Boku no Hero Academia) is a manga by Kohei Horikoshi, serialized since 2014, set in a world where most people are born with superpowers called "Quirks." It follows Izuku Midoriya, a boy born without a Quirk who is granted power by the world\'s greatest hero, All Might, and enrolls in a prestigious hero academy to train and become a hero himself. The series has become one of the most popular modern shonen anime, known for its themes of perseverance and heroism',
+    title: 'Galaxy A55 5G',
+    image: require('./assets/images/a55.png'),
+    history: 'The Galaxy A55 5G is Samsung premium mid-range offering, featuring a metal frame, key island button layout, and Gorilla Glass Victus+. It delivers flagship-like build quality, a 50MP camera with Nightography, and up to four years of Android OS updates.',
   },
   {
     id: '6',
-    title: 'Demon Slayer',
-    image: require('./assets/images/demonslayer.png'),
-    history: 'Demon Slayer (Kimetsu no Yaiba) is a manga by Koyoharu Gotouge, serialized from 2016 to 2020, set in Taisho-era Japan. It follows Tanjiro Kamado, who becomes a demon slayer after his family is killed and his sister Nezuko is turned into a demon, in order to find a cure for her and avenge his family. Its 2019 anime adaptation by Ufotable became a global phenomenon, celebrated for its stunning animation quality and emotional storytelling.',
+    title: 'Galaxy A35 5G',
+    image: require('./assets/images/a35.png'),
+    history: 'The Galaxy A35 5G provides a balance of performance and value, offering a 6.6-inch Super AMOLED 120Hz screen, Knox Vault security, and a 5,000mAh battery for multi-day battery life.',
   },
 ];
 
 export default function App() {
   const [isModalVisible, setIsModalVisible] = useState(false);
-  // Track the actual anime object that is selected
-  const [selectedAnime, setSelectedAnime] = useState(null); 
+  const [selectedPhone, setSelectedPhone] = useState(null); 
 
-  const handleOpenModal = (anime) => {
-    setSelectedAnime(anime);
+  const handleOpenModal = (phone) => {
+    setSelectedPhone(phone);
     setIsModalVisible(true);
   };
 
   const handleCloseModal = () => {
     setIsModalVisible(false);
-    setSelectedAnime(null);
+    setSelectedPhone(null);
   };
-
-  const renderCard = ({ item }) => (
-    // 1. We wrap the entire card in a Pressable
-    <Pressable style={styles.gridItem} onPress={() => handleOpenModal(item)}>
-      <Image source={item.image} style={styles.image} />
-      <Text style={styles.itemTitle}>{item.title}</Text>
-      <Text style={styles.itemDesc} numberOfLines={2}>{item.history}</Text>
-    </Pressable>
-  );
 
   return (
     <View style={styles.main}>
-      <Text style={styles.title}>Popular anime</Text>
+      <Text style={styles.title}>Samsung Phones</Text>
 
-      <FlatList
-        data={animeList}
-        renderItem={renderCard}
-        keyExtractor={(item) => item.id}
-        numColumns={2} 
-        columnWrapperStyle={styles.row}
-        contentContainerStyle={styles.listContainer}
-      />
+      {/* Grid holding the phone cards */}
+      <ScrollView contentContainerStyle={styles.listContainer} showsVerticalScrollIndicator={false}>
+        <View style={styles.grid}>
 
-      {/* 2. The Modal Component */}
+          {/* Dynamic mapping of phone list to display card details */}
+          {samsungPhoneList.map((phone) => (
+            <Pressable 
+              key={phone.id} 
+              style={styles.gridItem} 
+              onPress={() => handleOpenModal(phone)}
+            >
+              <Image source={phone.image} style={styles.image} />
+              <Text style={styles.itemTitle}>{phone.title}</Text>
+              <Text style={styles.itemDesc} numberOfLines={2}>{phone.history}</Text>
+            </Pressable>
+          ))}
+
+        </View>
+      </ScrollView>
+
+      {/* Modal Component */}
       <Modal
         visible={isModalVisible}
         animationType="slide"
-        transparent={true} // Allows us to see the darkened background behind the modal card
-        onRequestClose={handleCloseModal} // Handles Android hardware back button
+        transparent={true}
+        onRequestClose={handleCloseModal} 
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            
-            {/* Render the details only if an anime is actually selected */}
-            {selectedAnime && (
+            {selectedPhone && (
               <ScrollView showsVerticalScrollIndicator={false}>
-                <Image source={selectedAnime.image} style={styles.modalImage} />
-                <Text style={styles.modalTitle}>{selectedAnime.title}</Text>
-                <Text style={styles.modalDesc}>{selectedAnime.history}</Text>
+                <Image source={selectedPhone.image} style={styles.modalImage} />
+                <Text style={styles.modalTitle}>{selectedPhone.title}</Text>
+                <Text style={styles.modalDesc}>{selectedPhone.history}</Text>
               </ScrollView>
             )}
 
-            {/* Close Button */}
             <Pressable style={styles.closeButton} onPress={handleCloseModal}>
               <Text style={styles.closeButtonText}>Close</Text>
             </Pressable>
-
           </View>
         </View>
       </Modal>
@@ -113,7 +111,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   main: {
-    backgroundColor: "#FDF6E2",
+    backgroundColor: "#F4F6F9",
     padding: 15,
     paddingTop: 60,
     flex: 1,
@@ -121,15 +119,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: '700',
-    color: "#FF007F",
+    color: "#1428A0",
     marginBottom: 20,
     textAlign: 'center'
   },
   listContainer: {
     paddingBottom: 40,
   },
-  row: {
-    justifyContent: "space-between", 
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
   },
   gridItem: {
     width: "48%",                  
@@ -138,23 +138,18 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 15,              
     alignItems: "center",
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 4,
-    elevation: 2, 
   },
   image: {
     width: "100%",                  
     height: 120,
-    resizeMode: 'cover',          
+    resizeMode: 'contain',       
     marginBottom: 8,
     borderRadius: 8
   },
   itemTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '700',
-    color: '#333',
+    color: '#111',
     marginBottom: 4,
     textAlign: 'center'
   },
@@ -164,11 +159,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 16
   },
-
-  /* MODAL STYLES */
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)", // Dark semi-transparent background
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
     justifyContent: "center",
     alignItems: "center",
     padding: 20
@@ -178,34 +171,30 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 20,
     width: "100%",
-    maxHeight: "80%", // Prevents the modal from overflowing the screen on smaller devices
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
+    maxHeight: "80%",
     elevation: 5
   },
   modalImage: {
     width: "100%",
     height: 250,
     borderRadius: 12,
-    resizeMode: "cover",
+    resizeMode: "contain",
     marginBottom: 15
   },
   modalTitle: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#333",
+    color: "#111",
     marginBottom: 10,
   },
   modalDesc: {
     fontSize: 15,
-    color: "#555",
+    color: "#444",
     lineHeight: 22,
     marginBottom: 20
   },
   closeButton: {
-    backgroundColor: "#FF007F",
+    backgroundColor: "#1428A0",
     padding: 12,
     borderRadius: 10,
     alignItems: "center",
